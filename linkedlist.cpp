@@ -1,7 +1,12 @@
 #include <iostream>
 #include <string>
 using namespace std;
-
+struct event
+{
+    int id;
+    string name;
+    event *next;
+};
 event *head = NULL;
 event *tail = NULL;
 
