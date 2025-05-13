@@ -2,12 +2,13 @@
 #include <string>
 #include <fstream>
 #include <sstream>
+#include <cstdlib>
 #include"linkedlist.hpp"
 #include"queue.hpp"
 using namespace std;
 
 void save_all_to_file(const string& filename) {
-    ofstream file(filename);
+    ofstream file("filename");
 
     file << "#EVENTS\n";
     event* ev = linkedlist_head;
@@ -26,7 +27,7 @@ void save_all_to_file(const string& filename) {
     file.close();
 }
 void load_all_from_file(const string& filename) {
-    ifstream file(filename);
+    ifstream file("filename");
     string line;
     enum Section { NONE, EVENTS, ATTENDEES } section = NONE;
 
@@ -42,7 +43,7 @@ void load_all_from_file(const string& filename) {
             getline(ss, part2);
 
             if (section == EVENTS) {
-                int id = std::stoi(part1);
+                int id =atoi(part1.c_str());
                 add_event(id, part2);
             } else if (section == ATTENDEES) {
                 take_attendance(part1, part2);
