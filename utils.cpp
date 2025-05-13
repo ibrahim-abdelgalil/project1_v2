@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include"linkedlist.hpp"
 #include"queue.hpp"
+#include "stack.hpp"
 using namespace std;
 
 void save_all_to_file(const string& filename) {
