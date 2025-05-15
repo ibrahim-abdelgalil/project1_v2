@@ -1,4 +1,5 @@
 #include<iostream>
+#include<string>
 #include"stack.hpp"
 using namespace std;
 
@@ -19,38 +20,53 @@ void push_addedevents(event *ev)
     }
 
 }
-void push_deletedevents(event *ev) // return of removed linkedlist
+void push_deletedevents(event* ev, string prev_id)
 {
-    event *temp=ev;
-    stacknode_deletedevent *newNode =new stacknode_deletedevent;
-    newNode ->x_deledted=temp;
-    newNode ->stack_deledtednext=deleted_top;
-    deleted_top=newNode ;
-
+    stacknode_deletedevent* newNode = new stacknode_deletedevent;
+    newNode->x_deledted = ev;
+    newNode->prev_id = prev_id;
+    newNode->stack_deledtednext = deleted_top;
+    deleted_top = newNode;
 }
+
+
 void pop_addedevents()
 {
-   stacknode_addedevent *deleted=added_top;
-   deleted->x_added=added_top->x_added;
-   deleted->stack_addednext=added_top->stack_addednext;
-   added_top=added_top->stack_addednext;
-   delete added_top;
+    if (added_top == NULL) return;
+
+    stacknode_addedevent* toDelete = added_top;
+    added_top = added_top->stack_addednext;
+    delete toDelete;
 }
+
 void undo_add_events()
 {
+    if(linkedlist_head==NULL)
+    {
+        cout<<"empty list";
+        return;
+    }
     remove_lastEvent();
     pop_addedevents();
 }
 void undo_delete_events()
 {
+    if (deleted_top == NULL) {
+        cout << "No deleted events to undo." << endl;
+        return;
+    }
 
-    if (deleted_top == NULL) return;
     stacknode_deletedevent* temp = deleted_top;
-    add_event(temp->x_deledted->id, temp->x_deledted->name);
+    event* ev = temp->x_deledted;
+    string prev_id = temp->prev_id;
+
+    reinsert_event(ev, prev_id);
+
     deleted_top = deleted_top->stack_deledtednext;
-    delete temp->x_deledted;
     delete temp;
 }
+
+
 
 void push_added_att(attendee *att)
 {
@@ -82,6 +98,11 @@ void pop_added_att()
 }
 void undo_add_att()
 {
+    if(length==0)
+    {
+        cout<<"empty list";
+        return;
+    }
     remove_lastattendee();
     pop_added_att();
 }

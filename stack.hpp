@@ -5,18 +5,17 @@
 #include"linkedlist.hpp"
 #include"queue.hpp"
 
-using namespace std;
+
 typedef struct stacknode_addedevent
 {
     event *x_added;
     stacknode_addedevent *stack_addednext;
 
 }stacknode_addedevent;
-typedef struct stacknode_deletedevent
-{
-    event *x_deledted;
-    stacknode_deletedevent *stack_deledtednext;
-
+typedef struct stacknode_deletedevent {
+    event* x_deledted;
+    string prev_id;
+    stacknode_deletedevent* stack_deledtednext;
 }stacknode_deletedevent;
 
 extern stacknode_addedevent* added_top;
@@ -24,7 +23,7 @@ extern stacknode_deletedevent* deleted_top;
 
 void push_addedevents(event *ev); //ev head of event
 
-void push_deletedevents(event *ev); // return of removed linkedlist
+void push_deletedevents(event *ev,string prev_id); // return of removed linkedlist
 void pop_addedevents();
 
 void undo_add_events(); //call pop func

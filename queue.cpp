@@ -3,6 +3,7 @@
 #include"queue.hpp"
 using namespace std;
 #include"stack.hpp"
+#include"utils.hpp"
 attendee* queue_head = NULL, * rear = NULL;
 int length=0;
 bool isempty()
@@ -20,7 +21,8 @@ void take_attendance(string name, string event)
         queue_head->queue_next = NULL;
         rear = queue_head;
         length++;
-        cout << "attendance registered successfully" << endl;
+        printColor("Attendance added successfully","\033[36m");
+        cout << endl;
     }
     else
     {
@@ -31,7 +33,8 @@ void take_attendance(string name, string event)
         rear->queue_next = NULL;
         temp->queue_next = rear;
         length++;
-        cout << "attendance registered successfully" << endl;
+        printColor("Attendance added successfully","\033[36m");
+        cout << endl;
     }
 
 }
@@ -56,7 +59,7 @@ void attendance_list(string event)
 
     if (count == 0)
     {
-        cout << "NO ATTENDANCE REGISTERED";
+        cout << "NO ATTENDANCE REGISTERED"<<endl;
     }
 
 }
@@ -71,7 +74,7 @@ attendee *remove_lastattendee()
         return NULL;
     }
 
-    // Only one node in the list
+  // Only one node in the list
     if (queue_head == rear)
     {
         temp->attended_event = queue_head->attended_event;
@@ -101,4 +104,38 @@ attendee *remove_lastattendee()
     }
         push_deleted_att(temp);
         return temp;
+}
+attendee* remove_attendebypos(string name, string event_name)
+{
+    if (queue_head == NULL) {
+        cout << "No attendees in the list.\n";
+        return NULL;
+    }
+
+    attendee* temp = queue_head;
+    attendee* prev = NULL;
+
+    while (temp != NULL) {
+        if (temp->attended_event == event_name && temp->attendee_name == name) {
+            if (prev == NULL) {
+                queue_head = temp->queue_next;
+            } else {
+                prev->queue_next = temp->queue_next;
+            }
+
+            if (temp == rear) {
+                rear = prev;
+            }
+
+            push_deleted_att(temp);
+            cout << "Attendee removed successfully.\n";
+            return temp;
+        }
+
+        prev = temp;
+        temp = temp->queue_next;
+    }
+
+    cout << "No matching attendee found for this event.\n";
+    return NULL;
 }

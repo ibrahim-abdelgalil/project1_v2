@@ -1,11 +1,14 @@
 
-#ifndef FILEIO_H
-#define FILEIO_H
+#ifndef UTILS_HPP
+#define UTILS_HPP
 
 #include <string>
-using namespace std;
 
-void save_all_to_file(const string& filename);
-void load_all_from_file(const string& filename);
-
-#endif
+void printColor(std::string text, const std::string& colorCode);
+void head(void);
+void take_events(void);
+void add_attendance(void);
+void remove_undotoevents(void);
+void undo_addtoevents();
+void remove_undotoatt(void);
+#endif  UTILS_HPP

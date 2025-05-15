@@ -6,16 +6,18 @@
 using namespace std;
 struct event
 {
-    int id;
+    string id;
     string name;
     event *linked_next;
 };
 extern  event *linkedlist_head;
 extern event*tail;
 
-void add_event(int id, string name);
+void add_event(string id, string name);
+void reinsert_event(event* ev, string prev_id);
 void display_events(event *head);
-void remove_eventbyID(int id);
+event* remove_eventbyID(string id);
 event *remove_lastEvent();
 
 #endif
+
